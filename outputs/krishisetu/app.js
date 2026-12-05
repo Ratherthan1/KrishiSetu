@@ -72,12 +72,6 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='listing-form')submitListing(e);
  if(e.target.id==='offer-form')submitOffer(e);
  if(e.target.id==='profile-form')saveProfile(e);
- if(e.target.id==='counter-form'){
-  e.preventDefault();const id=e.target.dataset.id,o=data.orders.find(x=>x.id===id),f=new FormData(e.target);
-  o.quantity=Number(f.get('quantity'));o.offer_price=Number(f.get('price'));o.status='counteroffer';o.events=[...(o.events||[]),{status:'counteroffer',created_at:new Date().toISOString()}];
-  persist();closeModal();render();toast('Counteroffer sent.');
-  if(client&&!data.demoSession)client.from('orders').update({quantity:o.quantity,offer_price:o.offer_price,status:o.status,events:o.events}).eq('id',o.id).then(({error})=>{if(error)toast('Counteroffer could not sync.')});
- }
 });
 document.addEventListener('input',e=>{if(e.target.id==='produce-search'){query=e.target.value;const pos=e.target.selectionStart;const c=e.target.closest('.search-input');const html=producePage();document.getElementById('workspace-content').innerHTML=html;const input=document.getElementById('produce-search');input?.focus({preventScroll:true});input?.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{if(e.target.id==='kind-filter'){kindFilter=e.target.value;render()}if(e.target.id==='district-filter'){districtFilter=e.target.value;render()}});
