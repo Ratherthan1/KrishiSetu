@@ -5,7 +5,7 @@ create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
-  role text not null check (role in ('farmer','wholesaler','consumer')),
+  role text not null check (role in ('farmer','wholesaler')),
   name text not null default '',
   business text not null default '',
   municipality text not null default '',
@@ -20,6 +20,11 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Retain existing legacy rows, but prevent any new profile from using the removed consumer role.
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check
+  check (role in ('farmer','wholesaler')) not valid;
+
 create or replace function public.create_profile_for_new_user()
 returns trigger
 language plpgsql
@@ -28,8 +33,8 @@ set search_path = public
 as $$
 declare selected_role text;
 begin
-  selected_role := coalesce(new.raw_user_meta_data->>'role', 'consumer');
-  if selected_role not in ('farmer','wholesaler','consumer') then selected_role := 'consumer'; end if;
+  selected_role := coalesce(new.raw_user_meta_data->>'role', 'farmer');
+  if selected_role not in ('farmer','wholesaler') then selected_role := 'farmer'; end if;
   insert into public.profiles (id, role, name)
   values (new.id, selected_role, coalesce(new.raw_user_meta_data->>'name',''))
   on conflict (id) do nothing;
@@ -94,6 +99,9 @@ create table if not exists public.produce_listings (
   updated_at timestamptz not null default now()
 );
 
+-- Safe to rerun on an existing project. Listing photos are resized in-browser for this prototype.
+alter table public.produce_listings add column if not exists photo_url text not null default '';
+
 create or replace function public.validate_krishisetu_listing()
 returns trigger
 language plpgsql
@@ -125,11 +133,24 @@ create table if not exists public.orders (
   transport_estimate numeric(12,2) not null default 0 check (transport_estimate >= 0),
   fulfillment text not null default 'Buyer pickup',
   note text not null default '',
+  seller_name text not null default '',
+  buyer_name text not null default '',
+  seller_municipality text not null default '',
+  seller_district text not null default '',
+  buyer_municipality text not null default '',
+  buyer_district text not null default '',
   status text not null default 'offer' check (status in ('offer','counteroffer','accepted','collection_scheduled','in_transit','delivered','completed','cancelled','disputed')),
   events jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.orders add column if not exists seller_name text not null default '';
+alter table public.orders add column if not exists buyer_name text not null default '';
+alter table public.orders add column if not exists seller_municipality text not null default '';
+alter table public.orders add column if not exists seller_district text not null default '';
+alter table public.orders add column if not exists buyer_municipality text not null default '';
+alter table public.orders add column if not exists buyer_district text not null default '';
 
 create or replace function public.validate_krishisetu_order()
 returns trigger
@@ -138,9 +159,10 @@ security definer
 set search_path = public
 as $$
 declare listing public.produce_listings%rowtype;
+  already_reserved numeric(12,2);
 begin
   if tg_op = 'INSERT' then
-    select * into listing from public.produce_listings where id = new.listing_id;
+    select * into listing from public.produce_listings where id = new.listing_id for update;
     if not found or listing.status <> 'available' or listing.expires_at <= now() then
       raise exception 'This listing is no longer available';
     end if;
@@ -153,9 +175,24 @@ begin
     if new.quantity < listing.minimum_order or new.quantity > listing.quantity then
       raise exception 'Order quantity is outside the listing range';
     end if;
+    select coalesce(sum(quantity),0) into already_reserved from public.orders where listing_id = new.listing_id and status <> 'cancelled';
+    if already_reserved + new.quantity > listing.quantity then
+      raise exception 'This listing no longer has enough unreserved quantity';
+    end if;
   else
     if auth.uid() not in (old.buyer_id, old.seller_id) then
       raise exception 'Only order participants may update this order';
+    end if;
+    if new.listing_id <> old.listing_id or new.buyer_id <> old.buyer_id or new.seller_id <> old.seller_id then
+      raise exception 'Order listing and participants cannot be changed';
+    end if;
+    select * into listing from public.produce_listings where id = old.listing_id for update;
+    select coalesce(sum(quantity),0) into already_reserved from public.orders where listing_id = old.listing_id and id <> old.id and status <> 'cancelled';
+    if new.quantity < listing.minimum_order then
+      raise exception 'Order quantity is below the listing minimum';
+    end if;
+    if new.status <> 'cancelled' and already_reserved + new.quantity > listing.quantity then
+      raise exception 'This listing no longer has enough unreserved quantity';
     end if;
     new.updated_at := now();
   end if;
@@ -177,6 +214,8 @@ alter table public.profiles enable row level security;
 alter table public.produce_listings enable row level security;
 alter table public.orders enable row level security;
 
+drop policy if exists "profiles_insert_own" on public.profiles;
+create policy "profiles_insert_own" on public.profiles for insert to authenticated with check (id = auth.uid());
 drop policy if exists "profiles_read_own" on public.profiles;
 create policy "profiles_read_own" on public.profiles for select to authenticated using (id = auth.uid());
 drop policy if exists "profiles_update_own" on public.profiles;
@@ -200,7 +239,7 @@ create policy "participants_update_orders" on public.orders for update to authen
 
 grant usage on schema public to anon, authenticated;
 grant select on public.produce_listings to anon, authenticated;
-grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.profiles to authenticated;
 grant insert, update, delete on public.produce_listings to authenticated;
 grant select, insert, update on public.orders to authenticated;
 grant execute on function public.current_krishisetu_role() to authenticated;
