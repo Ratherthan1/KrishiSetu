@@ -14,7 +14,7 @@ Serve the project folder with a static web server, then open its local address. 
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The one-file presentation version is [`outputs/krishisetu/KrishiSetu.html`](outputs/krishisetu/KrishiSetu.html); the source version in that folder uses separate CSS and JavaScript files. Run it from a local server so Supabase authentication works. Account creation and sign-in require the configured Supabase project. The landing page and sample listings can be viewed before signing in.
+Open `http://localhost:8000`. The one-file presentation version is [`outputs/krishisetu/KrishiSetu.html`](outputs/krishisetu/KrishiSetu.html); the source version in that folder uses separate CSS and JavaScript files. Run it from a local server so Supabase authentication works. Account creation and sign-in require the configured Supabase project. Choose **Explore sample marketplace** on the sign-in page, or **Browse produce** on the landing page, to try both roles without an account.
 
 ## Connect Supabase
 
@@ -24,19 +24,21 @@ Open `http://localhost:8000`. The one-file presentation version is [`outputs/kri
 4. Put the project's **Project URL** and **publishable key** into `config.js`. The provided project is configured there now.
 5. Reload the app and create a Farmer or Wholesaler account.
 
-The app uses the public publishable key in the browser and relies on Row Level Security for data access. Never use a Supabase secret or `service_role` key in client code. The configured URL and publishable key are public-facing values, not database credentials.
+Listing photos are resized in the browser and stored in the listing row for this MVP. A production pilot should move these files to Supabase Storage. The app uses the public publishable key in the browser and relies on Row Level Security for data access. Never use a Supabase secret or `service_role` key in client code. The configured URL and publishable key are public-facing values, not database credentials.
 
 ## Main flows
 
-- **Farmer:** edit a short farm profile, publish a fruit or vegetable listing, review offers, counter or accept, confirm collection and completion, and estimate net proceeds from entered costs.
+- **First sign-in:** accounts without a name, farm/business, municipality, district, or phone are taken directly to profile setup. A profile photo can be selected from the device and is resized in the browser; adding a photo is optional.
+- **Farmer:** edit a short farm profile, publish a fruit or vegetable listing with an optional resized photo and expiry, review offers, counter or accept, confirm collection and completion, and estimate net proceeds from entered costs.
 - **Wholesaler:** complete a business profile, filter produce by type or district, send an offer, accept a farmer counteroffer, and track the order through receipt.
+- **Order tracking:** filter orders by action, progress, completion, or issue; review the order timeline; and expand an OpenStreetMap view on each order. Maps show approximate municipality areas when a sample coordinate is available. They do not show a vehicle, exact pickup point, calculated route, or live ETA.
 - **Disputes:** record an issue on an order. The form logs the concern; it does not contact a mediator or resolve the dispute.
 
-The interface caches marketplace results for five minutes, renders skeletons while loading, and updates listings and offers optimistically before syncing them to Supabase. English and Nepali are available for key workspace navigation and actions.
+The interface caches marketplace results for five minutes, renders skeletons while loading, and updates listings and offers optimistically before syncing them to Supabase. Sample listings remain usable for demonstrations: offers against them are marked as sample orders and saved only in this browser, never sent to a farmer or written to Supabase. The local sample preview also stays in this browser. Offers against real farmer listings sync to Supabase. Rerun `supabase/schema.sql` on an existing project to add listing photos, buyer and seller name snapshots, buyer and seller location snapshots, a self-profile recovery policy, and the current order safeguards. The app can still save a listing without its photo field on an older schema. Profile photos are stored as resized image data in the profile row for this MVP; a production pilot should use Supabase Storage. English and Nepali are available for key workspace navigation and actions.
 
 ## Sample data and limits
 
-Seed listings include Jumla and Humla apples, oranges, mandarins, vegetables, and rice. Locations, quantities, seller names, harvest dates, and prices are illustrative samples, not confirmed supply or live market data. Asking prices are seller-entered; the app does not invent reference prices or transport quotes. Transport and delivery totals are estimates only. No payments, phone notifications, image upload service, or external delivery service are connected. There are no real ratings or identity-verification claims.
+Seed listings include Jumla and Humla apples, oranges, mandarins, vegetables, and rice. Locations, quantities, seller names, harvest dates, and prices are illustrative samples, not confirmed supply or live market data. Asking prices are seller-entered; the app does not invent reference prices or transport quotes. Transport and delivery totals are estimates only. No payments, phone notifications, image upload service, or external delivery service are connected. Maps use Leaflet with OpenStreetMap's standard tile service; no Google account, API key, or separate OSM key is required. The map loads when a user opens it and keeps the map attribution visible. OpenStreetMap tiles require an internet connection and are a best-effort service; follow the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before increasing traffic or using another tile provider. No geocoding service is called. There are no real ratings or identity-verification claims.
 
 ## GitHub hourly checkpoint
 
