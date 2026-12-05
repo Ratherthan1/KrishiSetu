@@ -1,24 +1,45 @@
 # KrishiSetu
 
-A responsive, browser-based hackathon MVP for a Nepal agricultural marketplace. It demonstrates farmer listings for both vegetables and fruit, wholesaler discovery, offers and counteroffers, order milestones, pickup / delivery estimates, potential collective selling, dispute reporting, and an estimated farmer-net calculator.
+KrishiSetu is a responsive, farmer-first marketplace prototype for Nepal's fruit and vegetable trade. It connects farmers and wholesalers directly while leaving room for useful logistics and service providers. The interface is a usable early-stage MVP; sample data is illustrative and this is not a live nationwide marketplace.
 
-## Run the demo
+## Run locally
 
-Open `index.html` in a modern browser. No build step, account, server, or payment connection is required. The app stores demo changes in that browser's local storage. Use the Farmer / Wholesaler switch on the Overview, Find produce, or Offers & orders screens to explore each role. The profile button in the left rail also switches the demo role.
+Serve the project folder with a static web server, then open its local address. For example:
 
-## Walkthrough
+```sh
+python3 -m http.server 8000
+```
 
-1. Select Farmer and publish a tomato listing, or use the seeded Sita Gurung listing.
-2. Select Wholesaler, open Find produce, and make an offer on tomatoes.
-3. Switch back to Farmer, open Offers & orders, and accept, reject, or counter.
-4. Switch to Wholesaler and confirm the accepted offer, scheduling a pickup.
-5. Progress the order through collection, receipt, and completion using the order timeline actions. Either side can report an issue before completion.
-6. Open Earnings estimate on an order to enter transaction costs and a traditional-sale comparison.
+Open `http://localhost:8000`. The one-file presentation version is [`outputs/krishisetu/KrishiSetu.html`](outputs/krishisetu/KrishiSetu.html); the source version in that folder uses separate CSS and JavaScript files. Run the app from a local server so browser modules and Supabase work correctly. Without Supabase credentials, demo profiles, offers, and orders are stored in this browser's local storage. Use Log out to switch between Farmer and Wholesaler and continue the same demo transaction.
 
-## Demo scope and data
+## Connect Supabase
 
-The interface is a pilot demo. Sample listings span Chitwan, Jumla, Humla, Sindhuli, and Dhankuta to demonstrate vegetables and fruit; they do not indicate active service areas or confirmed supply. Seed listings, quantities, sellers, availability dates, and asking prices are illustrative and are not live market data. No indicative reference price is shown because no sourced market data was supplied. “Profile confirmed” is a demo profile label, not independent identity verification. Group lots are possible matches only; stock is not reserved and farmer participation is not confirmed. Transport cost is optional user-entered information, not a route estimate or quote. There are no real accounts, payments, messaging, image uploads, or backend synchronization. Local storage is device and browser specific.
+1. Create a Supabase project and open its SQL editor.
+2. Run [`supabase/schema.sql`](supabase/schema.sql) to create the tables, signup profile trigger, and row-level security policies.
+3. In Supabase Auth, enable email/password sign-in.
+4. Put the project's **Project URL** and **anon/public key** into `config.js`.
+5. Reload the app and create a Farmer, Wholesaler, or Consumer account.
+
+The app only needs the public anon key in the browser. Never use a Supabase `service_role` key in client code. Live authentication and database access require your own Supabase project; no project credentials were provided with this workspace.
+
+## Main flows
+
+- **Farmer:** edit a short farm profile, publish a fruit or vegetable listing, review offers, counter or accept, confirm collection and completion, and estimate net proceeds from entered costs.
+- **Wholesaler:** complete a business profile, filter produce by type or district, send an offer, accept a farmer counteroffer, and track the order through receipt.
+- **Consumer:** maintain a separate household profile and browse listings. Consumer checkout is not enabled in this MVP.
+- **Group supply:** browse a potential compatible Jumla apple lot and create separate demo offers to each farmer. Every farmer must accept; it is not one guaranteed or pre-confirmed consignment. Group requests are demo-only until multi-farmer workflows are implemented in the connected backend.
+- **Disputes:** record an issue on a demo or connected order. The form logs the concern; it does not contact a mediator or resolve the dispute.
+
+The interface caches marketplace results for five minutes, keeps a local copy for demo continuity, renders skeletons while loading, and updates listings and offers optimistically before syncing them to Supabase. English and Nepali are available for key workspace navigation and actions.
+
+## Demo data and limits
+
+Seed listings include Jumla and Humla apples, oranges, mandarins, vegetables, and rice. Locations, quantities, seller names, harvest dates, and prices are illustrative samples, not confirmed supply or live market data. Asking prices are seller-entered; the app does not invent reference prices or transport quotes. Transport and delivery totals are estimates only. No payments, phone notifications, image upload service, or external delivery service are connected. There are no real ratings or identity-verification claims.
+
+## GitHub hourly checkpoint
+
+The repository includes a GitHub Actions workflow scheduled at minute 15 of every UTC hour (the top of the hour in Nepal time). It writes a timestamped checkpoint and creates a commit. GitHub may delay or drop scheduled runs during busy periods, so this is hourly scheduling rather than an exact-time guarantee. Check the Actions tab to review runs. GitHub mobile notifications depend on the account's app and notification settings; this workflow does not send a direct phone alert.
 
 ## Before a real pilot
 
-Agree on a pilot operating area and market partners; verify market price sources and timestamps; establish identity, listing and quantity checks; add secure account access and a shared database; define transport, packaging, cancellation and dispute processes with participants; test low-connectivity and Nepali-first onboarding with farmers; and review privacy, safeguarding, and applicable local requirements before collecting personal information or handling transactions. Service providers such as transporters and aggregators can participate when buyers and farmers choose them.
+Add Supabase project credentials, run the provided schema, test role-specific row access with separate accounts, and recruit pilot farmers and buyers in one agreed production area and wholesale market. Validate listing quality and volumes, agree collection responsibilities, create a human process for disputes, and confirm local transport and fee assumptions. Do not treat demo prices or profiles as verified market information.

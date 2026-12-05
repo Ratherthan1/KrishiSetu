@@ -2,7 +2,7 @@ name: Hourly KrishiSetu commit
 
 on:
   schedule:
-    - cron: "13 * * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
 
 permissions:
