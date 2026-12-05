@@ -575,3 +575,6 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){.button,.button:hover,.button:active{transition:none!important;transform:none!important}}
 
 .ks-landing{width:100%;min-height:100dvh}.ks-landing>main{flex:1;min-height:0}.ks-landing .ks-hero{min-height:0}.button-primary:hover:not(:disabled),.button-primary:focus-visible{background:var(--accent-strong);color:#fff;border-color:#103a24}.button-secondary:hover:not(:disabled){background:var(--surface-quiet);color:var(--accent-strong)}
+
+/* The geometric field belongs to the entire landing canvas, including the header. */
+.ks-landing{position:relative;isolation:isolate;width:100%;min-height:100vh;min-height:100svh;min-height:100dvh;overflow:hidden}.ks-landing::before{content:"";position:absolute;z-index:-1;inset:0;opacity:.2;background:conic-gradient(from 0deg at 68.4% 85.35%,#fff0 0 60deg,#38bba7 0 120deg,#159380 0 202.5deg,#fff0 0 360deg) 50%/20vmin 25vmin,conic-gradient(from 0deg at 31.6% 85.35%,#fff0 0 157.5deg,#17a18c 0 240deg,#38bba7 0 300deg,#fff0 0 360deg) 50%/20vmin 25vmin,linear-gradient(90deg,#128070 0 50%,#01685b 0 100%) 50%/20vmin 25vmin}.ks-landing .ks-site-nav,.ks-landing main,.ks-landing .ks-hero{background:transparent}
