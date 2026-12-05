@@ -603,3 +603,5 @@ MIT License, Copyright (c) chase2k25 (chandu.exe) */
 .app-header-right{position:static;display:flex;align-items:center;justify-content:flex-end;gap:12px}.language-switch{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;order:1}.app-header-right>[data-action="notifications"]{order:2}
 
 .app-header-right{position:static;justify-content:flex-end;gap:14px}.language-switch{position:static!important;margin:0!important;transform:none!important;order:1}.app-header-right>[data-action=notifications]{order:2}
+/* Header actions flow together at the right edge: language, refresh, account. */
+.app-header-right{position:static!important;display:flex;align-items:center;justify-content:flex-end;gap:8px}.app-header-right .language-switch{position:static!important;inset:auto!important;transform:none!important;margin:0!important;order:1!important}.app-header-right>[data-action="notifications"]{order:2!important}.app-header-right .profile-menu-anchor{order:3!important}
