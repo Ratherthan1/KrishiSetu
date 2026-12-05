@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f6ef" />
+  <title>KrishiSetu — a fairer way to market produce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="KrishiSetu home"><span class="brand-mark">K<span>✳</span></span><span>krishi<span class="brand-light">setu</span><small>FARM TO MARKET, FAIRLY</small></span></a>
+      <div class="pilot-tag"><span class="pulse"></span> PILOT DEMO <span class="tag-dot">·</span> CHITWAN</div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span data-en="Overview" data-np="अवलोकन">Overview</span></button>
+        <button class="nav-item" data-view="market"><span class="nav-icon">⌕</span><span data-en="Find produce" data-np="उपज खोज्नुहोस्">Find produce</span><span class="nav-count">06</span></button>
+        <button class="nav-item" data-view="listings"><span class="nav-icon">▤</span><span data-en="My listings" data-np="मेरा सूचीहरू">My listings</span></button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">⇄</span><span data-en="Offers & orders" data-np="प्रस्ताव र अर्डर">Offers & orders</span><span id="order-count" class="nav-count hidden">0</span></button>
+        <button class="nav-item" data-view="collective"><span class="nav-icon">◉</span><span data-en="Group lots" data-np="सामूहिक बिक्री">Group lots</span><span class="new-pill">NEW</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-help"><div class="help-icon">✳</div><div><b>Here to help</b><span>Questions about selling?</span><button onclick="toast('Demo support: ask your pilot coordinator for help.')">Talk to our team ↗</button></div></div>
+      <button class="user-mini" id="profile-button"><span class="avatar avatar-green" id="avatar-initial">S</span><span class="user-meta"><b id="profile-name">Sita Gurung</b><small id="profile-role">Farmer account</small></span><span class="more">···</span></button>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-brand brand" onclick="go('home')"><span class="brand-mark">K<span>✳</span></span><span>krishisetu</span></button><div class="crumb"><span>Workspace</span><span class="crumb-sep">/</span><b id="crumb-title">Overview</b></div><div class="top-actions"><span class="demo-label"><span class="pulse"></span> Demo mode</span><button id="lang-toggle" class="lang-button">नेपाली <span>⌄</span></button><button class="icon-button bell" aria-label="Notifications" onclick="toast('You’re all caught up.')">♧<i></i></button><span class="top-avatar" id="top-avatar">S</span></div></header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <div id="modal-root"></div><div id="toast-root" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
