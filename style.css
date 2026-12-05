@@ -597,3 +597,5 @@ MIT License, Copyright (c) chase2k25 (chandu.exe) */
 .app-header{position:relative}.language-switch{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%)}.language-switch:hover:not(:disabled){transform:translate(-50%,-50%)}.language-switch:active:not(:disabled){transform:translate(-50%,-50%)}.connection-dot{position:absolute;left:calc(50% - 34px);top:50%;z-index:4;transform:translate(-50%,-50%)}
 
 .connection-dot.is-online{background:#32a852;box-shadow:0 0 0 4px #32a85222}.connection-dot.is-offline{background:#8b9690;box-shadow:0 0 0 4px #8b969022}
+
+.language-switch{position:static;left:auto;top:auto;transform:none;margin:0}.language-switch:hover:not(:disabled),.language-switch:active:not(:disabled){transform:translateY(0)}.connection-dot{position:static;left:auto;top:auto;transform:none;margin-right:8px}.app-header-right{gap:10px}
