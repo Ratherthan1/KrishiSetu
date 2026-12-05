@@ -14,7 +14,7 @@ Serve the project folder with a static web server, then open its local address. 
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The one-file presentation version is [`outputs/krishisetu/KrishiSetu.html`](outputs/krishisetu/KrishiSetu.html); the source version in that folder uses separate CSS and JavaScript files. Run the app from a local server so browser modules and Supabase work correctly. Without Supabase credentials, demo profiles, offers, and orders are stored in this browser's local storage. Use Log out to switch between Farmer and Wholesaler and continue the same demo transaction.
+Open `http://localhost:8000`. The one-file presentation version is [`outputs/krishisetu/KrishiSetu.html`](outputs/krishisetu/KrishiSetu.html); the source version in that folder uses separate CSS and JavaScript files. Run it from a local server so Supabase authentication works. Account creation and sign-in require the configured Supabase project. The landing page and sample listings can be viewed before signing in.
 
 ## Connect Supabase
 
@@ -22,7 +22,7 @@ Open `http://localhost:8000`. The one-file presentation version is [`outputs/kri
 2. Run [`supabase/schema.sql`](supabase/schema.sql) to create the tables, signup profile trigger, and row-level security policies.
 3. In Supabase Auth, enable email/password sign-in.
 4. Put the project's **Project URL** and **publishable key** into `config.js`. The provided project is configured there now.
-5. Reload the app and create a Farmer, Wholesaler, or Consumer account.
+5. Reload the app and create a Farmer or Wholesaler account.
 
 The app uses the public publishable key in the browser and relies on Row Level Security for data access. Never use a Supabase secret or `service_role` key in client code. The configured URL and publishable key are public-facing values, not database credentials.
 
@@ -30,13 +30,11 @@ The app uses the public publishable key in the browser and relies on Row Level S
 
 - **Farmer:** edit a short farm profile, publish a fruit or vegetable listing, review offers, counter or accept, confirm collection and completion, and estimate net proceeds from entered costs.
 - **Wholesaler:** complete a business profile, filter produce by type or district, send an offer, accept a farmer counteroffer, and track the order through receipt.
-- **Consumer:** maintain a separate household profile and browse listings. Consumer checkout is not enabled in this MVP.
-- **Group supply:** browse a potential compatible Jumla apple lot and create separate demo offers to each farmer. Every farmer must accept; it is not one guaranteed or pre-confirmed consignment. Group requests are demo-only until multi-farmer workflows are implemented in the connected backend.
-- **Disputes:** record an issue on a demo or connected order. The form logs the concern; it does not contact a mediator or resolve the dispute.
+- **Disputes:** record an issue on an order. The form logs the concern; it does not contact a mediator or resolve the dispute.
 
-The interface caches marketplace results for five minutes, keeps a local copy for demo continuity, renders skeletons while loading, and updates listings and offers optimistically before syncing them to Supabase. English and Nepali are available for key workspace navigation and actions.
+The interface caches marketplace results for five minutes, renders skeletons while loading, and updates listings and offers optimistically before syncing them to Supabase. English and Nepali are available for key workspace navigation and actions.
 
-## Demo data and limits
+## Sample data and limits
 
 Seed listings include Jumla and Humla apples, oranges, mandarins, vegetables, and rice. Locations, quantities, seller names, harvest dates, and prices are illustrative samples, not confirmed supply or live market data. Asking prices are seller-entered; the app does not invent reference prices or transport quotes. Transport and delivery totals are estimates only. No payments, phone notifications, image upload service, or external delivery service are connected. There are no real ratings or identity-verification claims.
 
@@ -46,4 +44,4 @@ The repository includes a GitHub Actions workflow scheduled at minute 15 of ever
 
 ## Before a real pilot
 
-Add Supabase project credentials, run the provided schema, test role-specific row access with separate accounts, and recruit pilot farmers and buyers in one agreed production area and wholesale market. Validate listing quality and volumes, agree collection responsibilities, create a human process for disputes, and confirm local transport and fee assumptions. Do not treat demo prices or profiles as verified market information.
+Add Supabase project credentials, run the provided schema, test role-specific row access with separate accounts, and recruit pilot farmers and buyers in one agreed production area and wholesale market. Validate listing quality and volumes, agree collection responsibilities, create a human process for disputes, and confirm local transport and fee assumptions. Do not treat sample prices or profiles as verified market information.
