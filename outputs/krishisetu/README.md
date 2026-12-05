@@ -2,6 +2,10 @@
 
 KrishiSetu is a responsive, farmer-first marketplace prototype for Nepal's fruit and vegetable trade. It connects farmers and wholesalers directly while leaving room for useful logistics and service providers. The interface is a usable early-stage MVP; sample data is illustrative and this is not a live nationwide marketplace.
 
+## Build and deploy
+
+This is a static vanilla JavaScript app and has no build step. In Vercel, select **Other** as the framework, leave the build command blank, and set the output directory to `.`. Keep `index.html`, `app.js`, `style.css`, and `config.js` together. UI icons use inline SVG artwork from Lucide so the project does not need React or an icon package.
+
 ## Run locally
 
 Serve the project folder with a static web server, then open its local address. For example:
