@@ -573,3 +573,5 @@ img{display:block;max-width:100%}
 .profile-menu button:hover{background:var(--surface-quiet)}
 .profile-menu button:last-child{color:var(--danger)}
 @media(prefers-reduced-motion:reduce){.button,.button:hover,.button:active{transition:none!important;transform:none!important}}
+
+.ks-landing{width:100%;min-height:100dvh}.ks-landing>main{flex:1;min-height:0}.ks-landing .ks-hero{min-height:0}.button-primary:hover:not(:disabled),.button-primary:focus-visible{background:var(--accent-strong);color:#fff;border-color:#103a24}.button-secondary:hover:not(:disabled){background:var(--surface-quiet);color:var(--accent-strong)}
