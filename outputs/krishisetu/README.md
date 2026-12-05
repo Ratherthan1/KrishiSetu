@@ -17,10 +17,10 @@ Open `http://localhost:8000`. The one-file presentation version is [`outputs/kri
 1. Create a Supabase project and open its SQL editor.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) to create the tables, signup profile trigger, and row-level security policies.
 3. In Supabase Auth, enable email/password sign-in.
-4. Put the project's **Project URL** and **anon/public key** into `config.js`.
+4. Put the project's **Project URL** and **publishable key** into `config.js`. The provided project is configured there now.
 5. Reload the app and create a Farmer, Wholesaler, or Consumer account.
 
-The app only needs the public anon key in the browser. Never use a Supabase `service_role` key in client code. Live authentication and database access require your own Supabase project; no project credentials were provided with this workspace.
+The app uses the public publishable key in the browser and relies on Row Level Security for data access. Never use a Supabase secret or `service_role` key in client code. The configured URL and publishable key are public-facing values, not database credentials.
 
 ## Main flows
 
